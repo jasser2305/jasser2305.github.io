@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<meta charset="utf-8">
+<title>JASSER MODE // Installing Cache</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #000000;
+    color: #00ff41;
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 30px;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+  }
+  .header {
+    border-bottom: 1px solid #00ff41;
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+  .terminal-box {
+    border: 1px solid #00ff41;
+    background-color: #030a04;
+    padding: 50px 30px;
+    margin: auto 0;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+  }
+  .status-label {
+    font-size: 14px;
+    color: #00aa2b;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+  #msgs {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+  }
+  .progress-container {
+    width: 80%;
+    max-width: 600px;
+    height: 22px;
+    border: 1px solid #00ff41;
+    margin: 0 auto;
+    padding: 2px;
+    background: #000000;
+  }
+  #progressBar {
+    width: 0%;
+    height: 100%;
+    background-color: #00ff41;
+    box-shadow: 0 0 10px #00ff41;
+    transition: width 0.15s linear;
+  }
+  .footer {
+    border-top: 1px solid #003b10;
+    padding-top: 12px;
+    font-size: 14px;
+    color: #008f24;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">&gt;_ JASSER_HOST // CACHE_INSTALLER</div>
+  <div>OFFLINE STORAGE</div>
+</div>
+
+<div class="terminal-box">
+  <div class="status-label">[ WRITING LOCAL APPLICATION CACHE ]</div>
+  <div id="msgs">STARTING CACHE INSTALLATION...</div>
+  <div class="progress-container">
+    <div id="progressBar"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>DO NOT CLOSE BROWSER UNTIL 100%</div>
+  <div>JASSER MODE ENGINE</div>
+</div>
+
+<script>
+history.replaceState(null, null, 'index.html');
+var histlength = history.length;
+history.go(-histlength);
+
+function DLProgress(e) {
+    var Percent = Math.round(e.loaded / e.total * 100);
+    window.msgs.innerHTML = "INSTALLING OFFLINE CACHE: " + Percent + "%";
+    document.getElementById("progressBar").style.width = Percent + "%";
+}
+
+function DisplayCacheProgress() {
+    document.getElementById("progressBar").style.width = "100%";
+    window.msgs.innerHTML = "CACHE INSTALLED [OK] - JASSER MODE READY";
+    setTimeout(function() {
+        window.msgs.innerHTML = "CLOSE AND RE-OPEN BROWSER TO LAUNCH";
+    }, 1500);
+}
+
+window.applicationCache.addEventListener("progress", DLProgress, false);
+window.applicationCache.oncached = function(e) { DisplayCacheProgress(); };
+window.applicationCache.onupdateready = function(e) { DisplayCacheProgress(); };
+window.applicationCache.onerror = function(e) {
+    window.msgs.innerHTML = "[ERROR] CACHE FAILED - CLEAR BROWSER DATA & RETRY";
+};
+</script>
+</body>
+</html>

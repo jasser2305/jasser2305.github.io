@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JASSER MODE // PS4 Exploit Host</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #000000;
+    color: #00ff41;
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 30px;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+  }
+  .header {
+    border-bottom: 1px solid #00ff41;
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+  .fw-badge {
+    border: 1px solid #00ff41;
+    padding: 6px 14px;
+    font-size: 16px;
+    background: rgba(0, 255, 65, 0.08);
+  }
+  .terminal-box {
+    border: 1px solid #00ff41;
+    background-color: #030a04;
+    padding: 50px 30px;
+    margin: auto 0;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+  }
+  .status-label {
+    font-size: 14px;
+    color: #00aa2b;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+  #msgs {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    min-height: 45px;
+  }
+  .jasser-success {
+    font-size: 46px !important;
+    color: #00ff41;
+    text-shadow: 0 0 18px #00ff41, 0 0 35px #00ff41;
+    letter-spacing: 5px;
+  }
+  .footer {
+    border-top: 1px solid #003b10;
+    padding-top: 12px;
+    font-size: 14px;
+    color: #008f24;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">&gt;_ JASSER_HOST // SYSTEM</div>
+  <div class="fw-badge" id="fwDisplay">FW: DETECTING...</div>
+</div>
+
+<div class="terminal-box">
+  <div class="status-label">[ STATUS_MONITOR // GOLDHEN_2.4b18.14 ]</div>
+  <div id="msgs">INITIALIZING JASSER MODE... PLEASE WAIT</div>
+</div>
+
+<div class="footer">
+  <div>OFFLINE CACHE READY // PS4 5.05 - 14.02</div>
+  <div>KERNEL: PSFREE / LAPSE</div>
+</div>
+
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "NON-PS4";
+var fwNum = parseFloat(fwVersion);
+
+document.getElementById("fwDisplay").innerHTML = "FW: " + fwVersion;
+
+function onScriptError() {
+    msgs.innerHTML = "[ERROR] CACHE NOT FOUND - CLEAR BROWSER DATA & RELOAD";
+}
+
+// Observador para transformar cualquier mensaje de éxito del payload en "JASSER MODE"
+var observer = new MutationObserver(function() {
+    var txt = msgs.innerText.toLowerCase();
+    if (txt.indexOf("goldhen") !== -1 && (txt.indexOf("loaded") !== -1 || txt.indexOf("done") !== -1 || txt.indexOf("success") !== -1)) {
+        if (msgs.innerText !== "JASSER MODE") {
+            msgs.className = "jasser-success";
+            msgs.innerHTML = "JASSER MODE";
+        }
+    }
+});
+observer.observe(document.getElementById("msgs"), { childList: true, characterData: true, subtree: true });
+
+if (!isPS4) {
+    msgs.innerHTML = "[ACCESS DENIED] ONLY PS4 FIRMWARE 5.05 - 14.02 SUPPORTED";
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            msgs.innerHTML = '[ERROR] UNSUPPORTED FIRMWARE: <span style="color: #ff3333;">' + fwVersion + '</span>';
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+</script>
+</body>
+</html>
