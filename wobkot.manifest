@@ -1,9 +1,10 @@
 CACHE MANIFEST
-# v1.0 - JASSER MODE
+# v2.0 - GOLDHEN EPIC EDITION
 
 CACHE:
 goldhen_2.4b18.14.bin
 index.html
+cachewobkot.html
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js
