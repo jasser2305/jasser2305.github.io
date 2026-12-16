@@ -1,155 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html manifest="wobkot.manifest">
 <head>
 <meta charset="utf-8">
-<title>JASSER MODE // PS4 Exploit Host</title>
+<title>PS4 GoldHEN Auto-Exploit (9.00 - 14.02)</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
   body {
-    background-color: #000000;
-    color: #00ff41;
-    font-family: "Courier New", Courier, monospace;
+    background: radial-gradient(circle at center, #0d131f 0%, #030407 100%);
+    color: #e0e6ed;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 100vh;
-    padding: 30px;
-    text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
-  }
-  .header {
-    border-bottom: 1px solid #00ff41;
-    padding-bottom: 15px;
-    display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
   }
-  .brand {
-    font-size: 26px;
-    font-weight: bold;
-    letter-spacing: 3px;
-  }
-  .fw-badge {
-    border: 1px solid #00ff41;
-    padding: 6px 14px;
-    font-size: 16px;
-    background: rgba(0, 255, 65, 0.08);
-  }
-  .terminal-box {
-    border: 1px solid #00ff41;
-    background-color: #030a04;
-    padding: 50px 30px;
-    margin: auto 0;
+  .panel {
+    border: 1px solid #00a8ff;
+    box-shadow: 0 0 25px rgba(0, 168, 255, 0.25), inset 0 0 15px rgba(0, 168, 255, 0.1);
+    background: rgba(10, 15, 25, 0.85);
+    padding: 45px 60px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+    max-width: 650px;
   }
-  .status-label {
-    font-size: 14px;
-    color: #00aa2b;
-    margin-bottom: 15px;
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 13px;
     letter-spacing: 2px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
   }
   #msgs {
-    font-size: 32px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    min-height: 45px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(0, 168, 255, 0.6);
   }
-  .jasser-success {
-    font-size: 46px !important;
-    color: #00ff41;
-    text-shadow: 0 0 18px #00ff41, 0 0 35px #00ff41;
-    letter-spacing: 5px;
-  }
-  .footer {
-    border-top: 1px solid #003b10;
-    padding-top: 12px;
+  .sub {
+    margin-top: 14px;
     font-size: 14px;
-    color: #008f24;
-    display: flex;
-    justify-content: space-between;
+    color: #7f8fa6;
+    letter-spacing: 1px;
   }
 </style>
+<script>
+window.applicationCache.ondownloading = function() {
+  window.location.replace("cachewobkot.html");
+};
+</script>
 </head>
 <body>
-
-<div class="header">
-  <div class="brand">&gt;_ JASSER_HOST // SYSTEM</div>
-  <div class="fw-badge" id="fwDisplay">FW: DETECTING...</div>
-</div>
-
-<div class="terminal-box">
-  <div class="status-label">[ STATUS_MONITOR // GOLDHEN_2.4b18.14 ]</div>
-  <div id="msgs">INITIALIZING JASSER MODE... PLEASE WAIT</div>
-</div>
-
-<div class="footer">
-  <div>OFFLINE CACHE READY // PS4 5.05 - 14.02</div>
-  <div>KERNEL: PSFREE / LAPSE</div>
-</div>
+  <div class="panel">
+    <div class="badge">PSFree / Lapse • FW 9.00 – 14.02</div>
+    <div id="msgs">INITIALIZING EXPLOIT ENGINE...</div>
+    <div class="sub" id="submsg">Detecting system firmware...</div>
+  </div>
 
 <script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "NON-PS4";
-var fwNum = parseFloat(fwVersion);
-
-document.getElementById("fwDisplay").innerHTML = "FW: " + fwVersion;
-
-function onScriptError() {
-    msgs.innerHTML = "[ERROR] CACHE NOT FOUND - CLEAR BROWSER DATA & RELOAD";
-}
-
-// Observador para transformar cualquier mensaje de éxito del payload en "JASSER MODE"
-var observer = new MutationObserver(function() {
-    var txt = msgs.innerText.toLowerCase();
-    if (txt.indexOf("goldhen") !== -1 && (txt.indexOf("loaded") !== -1 || txt.indexOf("done") !== -1 || txt.indexOf("success") !== -1)) {
-        if (msgs.innerText !== "JASSER MODE") {
-            msgs.className = "jasser-success";
-            msgs.innerHTML = "JASSER MODE";
-        }
-    }
-});
-observer.observe(document.getElementById("msgs"), { childList: true, characterData: true, subtree: true });
-
-if (!isPS4) {
-    msgs.innerHTML = "[ACCESS DENIED] ONLY PS4 FIRMWARE 5.05 - 14.02 SUPPORTED";
+var ua = navigator.userAgent;
+var fw = ua.substring(ua.indexOf("5.0 (") + 19, ua.indexOf(") Apple"));
+if (ua.includes("PlayStation 4")) {
+  document.getElementById("submsg").innerHTML = "SYSTEM DETECTED: PS4 FW " + fw + " • OFFLINE READY";
+  if (window.applicationCache.status == 0) {
+    window.location.replace("cachewobkot.html");
+  } else {
+    var script = document.createElement('script');
+    script.src = 'wobkot/main.js';
+    document.body.appendChild(script);
+  }
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            msgs.innerHTML = '[ERROR] UNSUPPORTED FIRMWARE: <span style="color: #ff3333;">' + fwVersion + '</span>';
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-    }
+  document.getElementById("msgs").innerHTML = "<span style='color:#ff4757;'>SYSTEM NOT SUPPORTED</span>";
+  document.getElementById("submsg").innerHTML = "Open this host directly from your PlayStation 4 browser.";
 }
 </script>
 </body>
