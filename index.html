@@ -2,51 +2,136 @@
 <html manifest="wobkot.manifest">
 <head>
 <meta charset="utf-8">
-<title>PS4 GoldHEN Auto-Exploit (9.00 - 14.02)</title>
+<title>PS4 GoldHEN • Exploit Host by Jass</title>
 <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(circle at center, #0d131f 0%, #030407 100%);
-    color: #e0e6ed;
+    background-color: #03050a;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(0, 168, 255, 0.14) 0%, rgba(3, 5, 10, 0.96) 70%),
+      linear-gradient(rgba(0, 168, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 168, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    color: #ffffff;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    margin: 0;
     overflow: hidden;
   }
-  .panel {
-    border: 1px solid #00a8ff;
-    box-shadow: 0 0 25px rgba(0, 168, 255, 0.25), inset 0 0 15px rgba(0, 168, 255, 0.1);
-    background: rgba(10, 15, 25, 0.85);
-    padding: 45px 60px;
-    border-radius: 12px;
+
+  .hud-container {
+    position: relative;
+    width: 680px;
+    padding: 50px 45px;
+    background: rgba(8, 12, 22, 0.88);
+    border: 1px solid rgba(0, 168, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 
+      0 0 40px rgba(0, 168, 255, 0.2),
+      inset 0 0 25px rgba(0, 168, 255, 0.08);
     text-align: center;
-    max-width: 650px;
   }
-  .badge {
+
+  /* Esquinas tácticas doradas */
+  .hud-container::before, .hud-container::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #d4af37;
+    border-style: solid;
+  }
+  .hud-container::before {
+    top: -2px; left: -2px;
+    border-width: 3px 0 0 3px;
+    border-top-left-radius: 14px;
+  }
+  .hud-container::after {
+    bottom: -2px; right: -2px;
+    border-width: 0 3px 3px 0;
+    border-bottom-right-radius: 14px;
+  }
+
+  .top-tag {
     display: inline-block;
-    padding: 4px 12px;
+    padding: 5px 16px;
+    background: rgba(212, 175, 55, 0.12);
     border: 1px solid #d4af37;
-    color: #d4af37;
-    font-size: 13px;
-    letter-spacing: 2px;
-    border-radius: 20px;
-    margin-bottom: 18px;
+    color: #f1c40f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    border-radius: 30px;
+    margin-bottom: 28px;
     text-transform: uppercase;
   }
-  #msgs {
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #ffffff;
-    text-shadow: 0 0 12px rgba(0, 168, 255, 0.6);
+
+  /* Reactor giratorio central */
+  .reactor-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 28px auto;
   }
-  .sub {
-    margin-top: 14px;
+  .ring-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #00a8ff;
+    border-bottom-color: #00a8ff;
+    box-shadow: 0 0 18px rgba(0, 168, 255, 0.6);
+    animation: spinRight 2.2s linear infinite;
+  }
+  .ring-inner {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-left-color: #d4af37;
+    border-right-color: #d4af37;
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+    animation: spinLeft 1.5s linear infinite;
+  }
+  .core-dot {
+    position: absolute;
+    inset: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #00a8ff 60%, transparent 100%);
+    animation: pulseCore 1.5s ease-in-out infinite;
+  }
+
+  @keyframes spinRight { 100% { transform: rotate(360deg); } }
+  @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
+  @keyframes pulseCore {
+    0%, 100% { transform: scale(0.85); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  #msgs {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(0, 168, 255, 0.8);
+    margin-bottom: 12px;
+  }
+
+  #submsg {
     font-size: 14px;
-    color: #7f8fa6;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    color: #8fa3bf;
+    text-transform: uppercase;
+  }
+
+  .symbols {
+    margin-top: 28px;
+    font-size: 16px;
+    letter-spacing: 14px;
+    color: rgba(255, 255, 255, 0.25);
   }
 </style>
 <script>
@@ -56,17 +141,25 @@ window.applicationCache.ondownloading = function() {
 </script>
 </head>
 <body>
-  <div class="panel">
-    <div class="badge">PSFree / Lapse • FW 9.00 – 14.02</div>
-    <div id="msgs">INITIALIZING EXPLOIT ENGINE...</div>
-    <div class="sub" id="submsg">Detecting system firmware...</div>
+  <div class="hud-container">
+    <div class="top-tag">PSFree / Lapse • FW 9.00 — 14.02</div>
+    
+    <div class="reactor-wrap" id="reactor">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <div class="core-dot"></div>
+    </div>
+
+    <div id="msgs">INITIALIZING KERNEL EXPLOIT</div>
+    <div id="submsg">Scanning PlayStation 4 Environment...</div>
+    <div class="symbols">△ ○ × □</div>
   </div>
 
 <script>
 var ua = navigator.userAgent;
 var fw = ua.substring(ua.indexOf("5.0 (") + 19, ua.indexOf(") Apple"));
 if (ua.includes("PlayStation 4")) {
-  document.getElementById("submsg").innerHTML = "SYSTEM DETECTED: PS4 FW " + fw + " • OFFLINE READY";
+  document.getElementById("submsg").innerHTML = "PS4 FIRMWARE " + fw + " DETECTED • OFFLINE ENGINE";
   if (window.applicationCache.status == 0) {
     window.location.replace("cachewobkot.html");
   } else {
@@ -75,8 +168,8 @@ if (ua.includes("PlayStation 4")) {
     document.body.appendChild(script);
   }
 } else {
-  document.getElementById("msgs").innerHTML = "<span style='color:#ff4757;'>SYSTEM NOT SUPPORTED</span>";
-  document.getElementById("submsg").innerHTML = "Open this host directly from your PlayStation 4 browser.";
+  document.getElementById("msgs").innerHTML = "<span style='color:#ff4757; text-shadow: 0 0 15px rgba(255,71,87,0.7);'>ACCESS DENIED</span>";
+  document.getElementById("submsg").innerHTML = "Launch this host from your PlayStation 4 Browser";
 }
 </script>
 </body>
